@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HÉWA | La douceur réinventée à Ouagadougou</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hewa: {
+                            green: '#5e7141',     /* Vert olive du logo */
+                            darkGreen: '#45552f',
+                            light: '#f8f6f0',     /* Fond texturé crème */
+                            brown: '#3b2516',     /* Marron pour le texte */
+                            accent: '#d9a05b'     /* Couleur chaude d'accentuation */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'app': '0 10px 25px -5px rgba(94, 113, 65, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8f6f0;
+            color: #3b2516;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Hide scrollbar for carousel but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Texture overlay for that paper/natural feel */
+        .bg-texture {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        /* Simple fade-in animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Image overlay gradient */
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(59, 37, 22, 0.2) 0%, rgba(59, 37, 22, 0.7) 100%);
+        }
+    </style>
+</head>
+<body class="antialiased bg-hewa-light bg-texture">
+
+    <nav class="fixed w-full z-50 bg-hewa-light/90 backdrop-blur-md border-b border-hewa-green/20 transition-all duration-300" id="navbar">
+        <div class="max-w-md mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="font-serif text-3xl font-bold text-hewa-brown tracking-wider">HÉWA</h1>
+            <a href="#menu" class="bg-hewa-green text-white px-4 py-2 rounded-full text-sm font-medium shadow-md active:scale-95 transition-transform">
+                Voir la carte
+            </a>
+        </div>
+    </nav>
+
+    <main class="max-w-md mx-auto bg-white min-h-screen shadow-2xl relative pb-20">
+        
+        <section class="relative h-[85vh] w-full flex items-end justify-center text-center pb-16">
+            <!-- Background Image (Iced Latte / Coffee) -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Boissons rafraîchissantes" 
+                     class="w-full h-full object-cover" />
+                <div class="absolute inset-0 hero-gradient"></div>
+            </div>
+            
+            <!-- Hero Content -->
+            <div class="relative z-10 text-white px-6 fade-in visible">
+                <span class="block text-hewa-accent text-sm font-semibold tracking-[0.2em] uppercase mb-2">Bar à boissons</span>
+                <h2 class="font-serif text-6xl font-bold mb-3 drop-shadow-lg">HÉWA</h2>
+                <p class="text-xl font-light italic mb-8 drop-shadow-md">la douceur réinventée</p>
+                
+                <div class="flex justify-center space-x-6 text-white/90">
+                    <div class="flex flex-col items-center">
+                        <i class="fa-solid fa-blender text-2xl mb-1"></i>
+                        <span class="text-xs">Shake</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <i class="fa-solid fa-mug-hot text-2xl mb-1"></i>
+                        <span class="text-xs">Latté</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <i class="fa-solid fa-martini-glass-citrus text-2xl mb-1"></i>
+                        <span class="text-xs">Cocktail</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 animate-bounce z-10">
+                <i class="fa-solid fa-chevron-down text-white/70"></i>
+            </div>
+        </section>
+
+        <section class="px-6 py-12 bg-hewa-light bg-texture relative">
+            <div class="text-center fade-in">
+                <h3 class="font-serif text-2xl text-hewa-brown font-bold mb-4">Bienvenue chez vous</h3>
+                <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                    Situé au cœur de <strong>Ouagadougou</strong>, HÉWA est votre nouvelle oasis de fraîcheur. Nous sélectionnons les meilleurs ingrédients pour vous offrir des boissons savoureuses, rafraîchissantes et pleines de douceur. Prenez une pause, vous le méritez.
+                </p>
+                <div class="w-16 h-1 bg-hewa-green mx-auto rounded-full"></div>
+            </div>
+        </section>
+
+        <section id="menu" class="px-4 py-12 bg-white">
+            <div class="text-center mb-10 fade-in">
+                <h3 class="font-serif text-3xl text-hewa-brown font-bold uppercase tracking-widest">Carte des Tarifs</h3>
+                <p class="text-hewa-green text-sm mt-1">Gobelets de 360 ml</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- COCKTAILS -->
+                <div class="bg-hewa-light rounded-3xl p-5 shadow-app fade-in border border-hewa-green/10">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-hewa-green/10 flex items-center justify-center text-hewa-green">
+                            <i class="fa-solid fa-martini-glass-citrus text-xl"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-hewa-brown">Cocktails</h4>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between items-end border-b border-gray-200 pb-2">
+                            <span class="font-medium text-gray-800">Toutes saveurs</span>
+                            <span class="font-bold text-hewa-green whitespace-nowrap ml-4">2 000 F</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- LATTÉS -->
+                <div class="bg-hewa-light rounded-3xl p-5 shadow-app fade-in border border-hewa-green/10">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-hewa-green/10 flex items-center justify-center text-hewa-green">
+                            <i class="fa-solid fa-mug-saucer text-xl"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-hewa-brown">Lattés</h4>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between items-end border-b border-gray-200 pb-2">
+                            <span class="font-medium text-gray-800">Vanille</span>
+                            <span class="font-bold text-hewa-green whitespace-nowrap ml-4">2 000 F</span>
+                        </li>
+                        <li class="flex justify-between items-end border-b border-gray-200 pb-2">
+                            <span class="font-medium text-gray-800 flex-1">Caramel / Chocolat / Banane</span>
+                            <span class="font-bold text-hewa-green whitespace-nowrap ml-4">2 500 F</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- MILKSHAKES -->
+                <div class="bg-hewa-light rounded-3xl p-5 shadow-app fade-in border border-hewa-green/10">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-hewa-green/10 flex items-center justify-center text-hewa-green">
+                            <i class="fa-solid fa-blender text-xl"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-hewa-brown">Milkshakes</h4>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between items-end border-b border-gray-200 pb-2">
+                            <span class="font-medium text-gray-800 flex-1">Vanille / Chocolat</span>
+                            <span class="font-bold text-hewa-green whitespace-nowrap ml-4">3 000 F</span>
+                        </li>
+                        <li class="flex justify-between items-end border-b border-gray-200 pb-2">
+                            <span class="font-medium text-gray-800 flex-1 leading-tight">Spéculoos / Oreo / Caramel / Banane</span>
+                            <span class="font-bold text-hewa-green whitespace-nowrap ml-4">3 500 F</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-12 bg-hewa-green text-white overflow-hidden">
+            <div class="px-6 mb-8 fade-in">
+                <h3 class="font-serif text-2xl font-bold">Avis Clients</h3>
+                <p class="text-white/80 text-sm">Ce qu'ils pensent de nos douceurs</p>
+            </div>
+            
+            <!-- Horizontal Scroll Container for Mobile -->
+            <div class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar pl-6 pr-6 pb-4 gap-4 fade-in">
+                
+                <!-- Review 1 -->
+                <div class="snap-center shrink-0 w-72 bg-white text-hewa-brown p-6 rounded-2xl shadow-lg relative">
+                    <i class="fa-solid fa-quote-left text-hewa-green/20 text-4xl absolute top-4 left-4"></i>
+                    <div class="flex text-yellow-400 mb-3 relative z-10">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm italic font-medium relative z-10">"Les lattés sont très délicieux surtout celui à la banane, je vous le conseille vivement un pur délice."</p>
+                    <div class="mt-4 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-hewa-accent flex items-center justify-center text-white font-bold text-xs">C</div>
+                        <span class="text-xs font-bold text-gray-500">Client(e)</span>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="snap-center shrink-0 w-72 bg-white text-hewa-brown p-6 rounded-2xl shadow-lg relative">
+                    <i class="fa-solid fa-quote-left text-hewa-green/20 text-4xl absolute top-4 left-4"></i>
+                    <div class="flex text-yellow-400 mb-3 relative z-10">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm italic font-medium relative z-10">"Pour moi le latté au chocolat reste le meilleur vraiment rien à dire."</p>
+                    <div class="mt-4 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-hewa-accent flex items-center justify-center text-white font-bold text-xs">C</div>
+                        <span class="text-xs font-bold text-gray-500">Client(e)</span>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="snap-center shrink-0 w-72 bg-white text-hewa-brown p-6 rounded-2xl shadow-lg relative">
+                    <i class="fa-solid fa-quote-left text-hewa-green/20 text-4xl absolute top-4 left-4"></i>
+                    <div class="flex text-yellow-400 mb-3 relative z-10">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm italic font-medium relative z-10">"Très très bon produit de qualité. C'est une belle initiative !"</p>
+                    <div class="mt-4 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-hewa-accent flex items-center justify-center text-white font-bold text-xs">K</div>
+                        <span class="text-xs font-bold text-gray-500">Kévin</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="px-6 py-12 bg-hewa-light bg-texture text-center border-t border-hewa-green/20">
+            <h2 class="font-serif text-3xl font-bold text-hewa-brown mb-2">HÉWA</h2>
+            <p class="text-hewa-green text-sm mb-8">La douceur réinventée</p>
+            
+            <div class="flex flex-col items-center gap-4 mb-8">
+                <!-- Phone -->
+                <a href="tel:05754560" class="flex items-center gap-3 bg-white px-6 py-3 rounded-full shadow-sm border border-gray-100 active:scale-95 transition-transform">
+                    <i class="fa-solid fa-phone text-hewa-green"></i>
+                    <span class="font-bold text-hewa-brown text-lg">05 75 45 60</span>
+                </a>
+                
+                <!-- Social -->
+                <a href="https://instagram.com/hewa.shakes" target="_blank" class="flex items-center gap-3 bg-white px-6 py-3 rounded-full shadow-sm border border-gray-100 active:scale-95 transition-transform">
+                    <i class="fa-brands fa-tiktok text-hewa-brown"></i>
+                    <i class="fa-brands fa-instagram text-hewa-brown"></i>
+                    <span class="font-bold text-hewa-brown">@hewa.shakes</span>
+                </a>
+            </div>
+            
+            <p class="text-xs text-gray-400 mt-8">Ouagadougou, Burkina Faso<br>&copy; 2024 HÉWA. Tous droits réservés.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Run once
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Navbar styling on scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-md');
+                } else {
+                    navbar.classList.remove('shadow-md');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
